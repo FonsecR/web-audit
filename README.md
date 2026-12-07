@@ -14,6 +14,11 @@
   <img src="https://img.shields.io/badge/modo-n%C3%A3o--invasivo-7b2cbf?style=flat-square" />
 </p>
 
+<p align="center">
+  <img src="docs/demo.gif" width="800" alt="Demonstração real: web-audit exportando para o pentest-reporter" /><br>
+  <sub>Fluxo real: <code>web-audit</code> auditando ambiente de laboratório → exportando YAML → <code>pentest-reporter</code> gerando o relatório HTML (<a href="docs/demo.mp4">ver MP4 720p</a>)</sub>
+</p>
+
 ---
 
 ## ✨ O que ele analisa
