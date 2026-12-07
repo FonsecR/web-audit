@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-audit"
+version = "1.0.0"
+description = "Auditor tudo-em-um de postura de segurança Web & API (headers, TLS, cookies, CORS, stack e exportação para pentest-reporter)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Renato Fonseca" }]
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+web-audit = "web_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["web_audit*"]
