@@ -1,95 +1,68 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0a0d14,55:0284c7,100:3ddc97&height=140&text=web-audit&fontSize=46&fontColor=ffffff&fontAlign=50&fontAlignY=50" />
-</p>
+# web-audit
 
-<p align="center">
-  <b>All-in-One Web &amp; API Security Posture Auditor.</b><br>
-  HTTP Headers · TLS/SSL · Session Cookies · CORS · Stack Fingerprinting · Attack Surface · Direct <code>pentest-reporter</code> Export.
-</p>
+Auditor não-invasivo de postura de segurança Web & API em Python. Verifica cabeçalhos HTTP, TLS/SSL, cookies, CORS, exposição de banners/stack, métodos HTTP e superfície pública, com nota de postura (`A+` até `F`) e exportação direta para o [`pentest-reporter`](https://github.com/FonsecR/pentest-reporter).
 
-<p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.1-0284c7?style=flat-square" />
-  <img src="https://img.shields.io/badge/tests-passing%20(pytest)-3ddc97?style=flat-square&logo=pytest&logoColor=white" />
-  <img src="https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/mode-non--intrusive-7b2cbf?style=flat-square" />
-  <img src="https://img.shields.io/badge/license-MIT-3ddc97?style=flat-square" />
-</p>
+![Demonstração do web-audit](docs/demo.gif)
+*Fluxo completo: auditoria em ambiente local → exportação YAML → geração do relatório HTML no `pentest-reporter` ([MP4](docs/demo.mp4)).*
 
-<p align="center">
-  <b>🌐 English</b> · <a href="README.pt-BR.md">🇧🇷 Português (PT-BR)</a>
-</p>
+## O que é verificado
 
-<p align="center">
-  <img src="docs/demo.gif" width="800" alt="Live demo: web-audit exporting directly into pentest-reporter" /><br>
-  <sub>Live workflow: <code>web-audit</code> auditing lab target → exporting YAML findings → <code>pentest-reporter</code> generating executive HTML report (<a href="docs/demo.mp4">720p MP4</a>)</sub>
-</p>
+| Módulo | Verificações |
+| :--- | :--- |
+| **Cabeçalhos HTTP** | `Strict-Transport-Security`, `Content-Security-Policy` (incluindo `unsafe-inline`/`unsafe-eval`), `X-Content-Type-Options`, `X-Frame-Options` / `frame-ancestors`, `Referrer-Policy`, `Permissions-Policy` |
+| **TLS / SSL** | Versão negociada (alerta para TLS 1.0/1.1), cifra, emissor, SANs e validade do certificado |
+| **Cookies** | Flags `Secure`, `HttpOnly` e `SameSite`, com severidade elevada para cookies de sessão (`session`, `token`, `auth`, `jwt`) |
+| **CORS** | Reflexão de origem arbitrária com `Access-Control-Allow-Credentials: true` e configurações permissivas com `*` |
+| **Stack & Banners** | Vazamento de versão em `Server`, `X-Powered-By`, `X-AspNet-Version` e `<meta name="generator">` |
+| **Métodos & Redirects** | Cadeia de redirecionamento e métodos anunciados em `OPTIONS` (ex.: `TRACE`) |
+| **Superfície pública** | `robots.txt`, `sitemap.xml`, `/.well-known/security.txt` (RFC 9116) e `/.well-known/openid-configuration` |
 
----
-
-## ✨ Audit Modules
-
-| Module | Checks Performed |
-|---|---|
-| **HTTP Security Headers** | `Strict-Transport-Security`, `Content-Security-Policy` (flagging `unsafe-inline`/`unsafe-eval`), `X-Content-Type-Options`, `X-Frame-Options` / `frame-ancestors`, `Referrer-Policy`, `Permissions-Policy` |
-| **TLS / SSL** | Negotiated protocol version (flags TLS 1.0/1.1), cipher suite, certificate issuer, SANs, and days remaining until expiration |
-| **Cookie Hardening** | `Secure`, `HttpOnly`, and `SameSite` attributes, elevating severity on sensitive session identifiers (`session`, `token`, `auth`, `jwt`) |
-| **CORS Misconfigurations** | Arbitrary `Origin` reflection paired with `Access-Control-Allow-Credentials: true` and wildcard `*` exposures |
-| **Banner & Stack Leakage** | Version disclosure in `Server`, `X-Powered-By`, `X-AspNet-Version`, `<meta name="generator">`, and passive stack fingerprints |
-| **HTTP Methods & Redirects** | Traces redirect chains and inspects `OPTIONS` advertised methods (e.g., `TRACE` / XST risk) |
-| **Public Discovery Surface** | Probes `robots.txt`, `sitemap.xml`, `/.well-known/security.txt` (RFC 9116), and `/.well-known/openid-configuration` |
-| **Posture Score** | Quantitative `0–100` score mapped to an **`A+` through `F`** security grade |
-
----
-
-## 🔗 Native `pentest-reporter` Integration
-
-`web-audit` exports structured findings complete with CVSS v3.x scores, CWE mappings, OWASP tags, raw HTTP evidence, and remediation steps ready for [**FonsecR/pentest-reporter**](https://github.com/FonsecR/pentest-reporter):
-
-```bash
-# 1. Audit authorized target and export structured YAML
-web-audit https://app.example.lab --client "ACME Lab" --export-yaml findings.yaml
-
-# 2. Render executive HTML report (dark or corporate light theme)
-pentest-reporter findings.yaml --theme light --open
-```
-
----
-
-## 🚀 Installation & CLI Usage
+## Instalação
 
 ```bash
 git clone https://github.com/FonsecR/web-audit.git
 cd web-audit
 pip install .
-
-web-audit https://app.example.lab
 ```
 
-| Flag | Description |
-|---|---|
-| `-t, --timeout SEC` | Per-request timeout in seconds (default: `10`) |
-| `-k, --insecure` | Ignore TLS certificate errors (internal lab targets) |
-| `--skip-surface` | Skip `.well-known` / `robots.txt` discovery requests |
-| `--json FILE` | Export full structured scan telemetry as JSON |
-| `--export-yaml FILE` | Export findings in `pentest-reporter` YAML schema |
-| `--client NAME` | Client name embedded in exported YAML report |
-| `--fail-on SEV` | Exit with code `2` if any finding ≥ `SEV` (CI/CD quality gate) |
+## Uso
 
----
+```bash
+web-audit https://app.exemplo.lab
+```
 
-## 🧪 Automated Offline Tests
+Integrando com o `pentest-reporter` para gerar o relatório HTML:
 
-All unit tests run 100% offline against an ephemeral local Python HTTP lab server:
+```bash
+web-audit https://app.exemplo.lab --client "ACME Lab" --export-yaml achados.yaml
+pentest-reporter achados.yaml --theme light --open
+```
+
+### Principais opções
+
+| Opção | Descrição |
+| :--- | :--- |
+| `-t, --timeout SEG` | Timeout por requisição em segundos (padrão: `10`) |
+| `-k, --insecure` | Ignora erros de certificado (útil em labs internos) |
+| `--skip-surface` | Pula checagem de `.well-known` e `robots.txt` |
+| `--json ARQ` | Salva a saída completa em JSON |
+| `--export-yaml ARQ` | Exporta YAML compatível com o `pentest-reporter` |
+| `--client NOME` | Nome do cliente no YAML exportado |
+| `--author NOME` | Nome do analista no YAML exportado |
+| `--fail-on SEV` | Retorna exit code `2` se houver achado ≥ `SEV` (uso em CI/CD) |
+| `-q, --quiet` | Oculta o banner |
+
+## Testes
+
+Todos os testes rodam offline contra um servidor HTTP local em Python:
 
 ```bash
 pip install -e ".[dev]"
 pytest -v
 ```
 
-## ⚠️ Disclaimer
+> Ferramenta de análise passiva/não-invasiva voltada exclusivamente para ambientes próprios ou autorizados.
 
-Non-intrusive **Web & API security posture auditing** utility strictly intended for **authorized targets**. Performs no active exploitation, fuzzing, or brute-force attacks.
+## Licença
 
----
-
-<p align="center">Built by <a href="https://github.com/FonsecR">Renato Fonseca</a> · Offensive Security &amp; AppSec</p>
+MIT — Renato Fonseca ([FonsecR](https://github.com/FonsecR)).
