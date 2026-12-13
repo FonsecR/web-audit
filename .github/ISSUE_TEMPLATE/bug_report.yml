@@ -1,0 +1,23 @@
+name: Relato de Bug / Falso Positivo
+description: Relate uma falha de execução ou falso positivo em verificações de headers, TLS ou CORS
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do Comportamento ou Falso Positivo
+      description: Descreva qual check apresentou erro ou falso positivo.
+    validations:
+      required: true
+  - type: textarea
+    id: headers
+    attributes:
+      label: Resposta HTTP / Configuração TLS (Sanitizada)
+      description: Inclua os cabeçalhos HTTP ou detalhes da cadeia TLS (omita domínios sensíveis).
+      render: http
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente (SO / Python)
+      placeholder: "Ex.: Windows 11 / Python 3.12"
