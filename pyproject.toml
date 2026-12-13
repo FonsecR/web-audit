@@ -12,6 +12,9 @@ authors = [{ name = "Renato Fonseca" }]
 requires-python = ">=3.9"
 dependencies = ["PyYAML>=6.0"]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
 [project.scripts]
 web-audit = "web_audit.cli:main"
 
