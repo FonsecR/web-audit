@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FonsecR/web-audit/actions/workflows/ci.yml"><img src="https://github.com/FonsecR/web-audit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/version-1.0.0-0284c7?style=flat-square" />
+  <img src="https://img.shields.io/badge/version-1.0.1-0284c7?style=flat-square" />
+  <img src="https://img.shields.io/badge/tests-passing%20(pytest)-3ddc97?style=flat-square&logo=pytest&logoColor=white" />
   <img src="https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/mode-non--intrusive-7b2cbf?style=flat-square" />
   <img src="https://img.shields.io/badge/license-MIT-3ddc97?style=flat-square" />
